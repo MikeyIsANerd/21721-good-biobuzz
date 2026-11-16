@@ -20,35 +20,36 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
    and current sensing.
  */
 // import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
+@TeleOp(name="PID Tune", group="Utility")
 public class PIDTune extends OpMode {
     public DcMotorEx flywheel;
 
-    public double highVelocity = 1500;
+    public double highVelocity = 1200;
     public double lowVelocity = 900;
 
-    double currentTargetVelocity = 1500;
+    double currentTargetVelocity = 1200;
 
     // F = feedforward/power prediction; how much power you think you need to maintain your
     // current speed
-    double F = 0;
+    double F = 15;
     // P= power; the power being sent to the motor; the farther away from the target velocity,
     // the more power you want to send; the closer you are, the less power you want to send.
     // most important constant to fine-tune/control
-    double P = 0;
+    double P = 10;
 
     double[] stepSizes = {10.0, 1.0, 0.1, 0.001, 0.0001};
     int stepIndex =1;
-
 
     @Override
     public void init(){
         flywheel = hardwareMap.get(DcMotorEx.class, "c");
         flywheel.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
+        flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
 
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0,0, F);
         flywheel.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, pidfCoefficients);

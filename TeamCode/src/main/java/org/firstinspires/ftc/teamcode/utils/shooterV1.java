@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 public class shooterV1 {
     // Launcher constants
-    public int TARGET_RPM = 1200;
+    public int TARGET_RPM = 1100;
 
     public int RPM_TOLERANCE = 5;
     final int RPM_IN_RANGE_TIME = 250;
@@ -26,7 +26,6 @@ public class shooterV1 {
 
 
     // Other variables
-    public State state = State.IDLE;
 
     public boolean isBusy;
 
@@ -36,8 +35,8 @@ public class shooterV1 {
     private final ElapsedTime recoveryTimer = new ElapsedTime();
 
     // PIDF coefficients for the launcher motor, getter and setter for live tuning
-    /*
-    private PIDFCoefficients pidfCoefficients = new PIDFCoefficients(0, 0, 0, 14);
+
+    private PIDFCoefficients pidfCoefficients = new PIDFCoefficients(10, 0, 0, 16);
     public PIDFCoefficients getCoefficients() {
         return pidfCoefficients;
     }
@@ -45,39 +44,26 @@ public class shooterV1 {
         this.pidfCoefficients = coefficients;
         chipMotor.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, pidfCoefficients);
     }
-*/
+
 
     public shooterV1(HardwareMap hardwareMap) {
         // initialize hardware (drivetrain is initialized by Pedro Pathing)
         chipMotor = hardwareMap.get(DcMotorEx.class, "c");
-        //cPos = hardwareMap.get(Servo.class,"cPose");
 
         // Set launcher motor characteristics
         chipMotor.setZeroPowerBehavior(BRAKE);
         chipMotor.setMode(com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_USING_ENCODER);
-        // chipMotor.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, pidfCoefficients);
+        chipMotor.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, pidfCoefficients);
         chipMotor.setDirection(DcMotorEx.Direction.REVERSE);
 
 
-        // Make sure servos are stopped
-    }
-
-    public enum State {
-        IDLE, //waiting to launch
-        SPEED_UP,
-        FEED,
-        RECOVER
     }
 
     public void stop() {
-        state = State.IDLE;
         chipMotor.setPower(0);
         //passthrough.off();
     }
 
-    public boolean isBusy() {
-        return state != State.IDLE;
-    }
 
     public double getChipRPM() {
         return chipMotor.getVelocity();
@@ -112,13 +98,11 @@ public class shooterV1 {
         chipMotor.setVelocity(vel);
     }
 
-    public State getState() {
-        return state;
-    }
 
     public void run(){
         chipMotor.setVelocity(RPMtoTPS(TARGET_RPM));
     }
+
     public void off(){
         chipMotor.setVelocity(0);
     }

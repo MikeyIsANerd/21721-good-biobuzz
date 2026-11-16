@@ -28,7 +28,4 @@ allprojects {
 
 repositories {
     mavenCentral()
-    maven {
-        url = "https://repo.dairy.foundation/releases"
-    }
 }

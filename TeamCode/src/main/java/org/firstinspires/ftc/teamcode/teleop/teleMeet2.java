@@ -47,10 +47,10 @@ public class teleMeet2 extends LinearOpMode {
 
         waitForStart();
         runtime.reset();
+        s.run();
 
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
-            s.run();
             double max;
             double joy = gamepad2.right_trigger;
             double joyTwo = -gamepad2.left_trigger;
@@ -106,9 +106,10 @@ public class teleMeet2 extends LinearOpMode {
 
             // Show the elapsed game time and wheel power.
             telemetry.addData("current RPM", s.getChipRPM());
+            telemetry.addData("target RPM", s.getTargetRPM());
+
+
             telemetry.addData("Status", "Run Time: " + runtime.toString());
-            telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
-            telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
             telemetry.update();
         }
     }}
