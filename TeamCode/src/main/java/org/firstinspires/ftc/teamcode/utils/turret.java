@@ -43,7 +43,7 @@ public class turret {
     public static final double TOTAL_TICKS_PER_TURRET_REV = TICKS_PER_MOTOR_REV * gearRatio;
 
     // PIDF coefficients for turret positioning, tune PELASEASEAS
-    public PIDFCoefficients pidfCoefficients = new PIDFCoefficients(10.0, 0.0, 0.5, 0.0);
+    public PIDFCoefficients pidfCoefficients = new PIDFCoefficients(20, 0.0, 0.5, 0.0);
 
     public turret(HardwareMap hardwareMap, Alliance alliance) {
         this.currentAlliance = alliance;

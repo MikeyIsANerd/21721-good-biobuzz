@@ -26,10 +26,10 @@ public class turretTrackingTest extends LinearOpMode {
         frontRightDrive = hardwareMap.get(DcMotor.class, "fr");
         backRightDrive = hardwareMap.get(DcMotor.class, "br");
 
-        frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-        frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
-        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        frontLeftDrive.setDirection(DcMotor.Direction.FORWARD);
+        backLeftDrive.setDirection(DcMotor.Direction.FORWARD);
+        frontRightDrive.setDirection(DcMotor.Direction.REVERSE);
+        backRightDrive.setDirection(DcMotor.Direction.REVERSE);
 
         // Initialize Pedro Pathing Follower & Turret
         Follower follower = Constants.create(hardwareMap);
@@ -80,8 +80,8 @@ public class turretTrackingTest extends LinearOpMode {
 
 
             // Turret Controls & Tracking
-            myTurret.toggleTarget(gamepad2.aWasPressed());
-            myTurret.toggleTracking(gamepad2.bWasPressed());
+            myTurret.toggleTarget(gamepad1.aWasPressed());
+            myTurret.toggleTracking(gamepad1.bWasPressed());
 
             // Update turret tracking with PP pose
             if (follower != null) {

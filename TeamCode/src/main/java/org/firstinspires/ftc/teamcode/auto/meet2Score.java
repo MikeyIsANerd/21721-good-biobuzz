@@ -44,12 +44,6 @@ import org.firstinspires.ftc.teamcode.utils.shooterV1;
 
 public class meet2Score extends LinearOpMode {
 
-    /* Declare OpMode members. */
-    private DcMotor         leftDrive   = null;
-    private DcMotor         rightDrive  = null;
-    private DcMotor         BleftDrive   = null;
-    private DcMotor         BrightDrive  = null;
-
     private ElapsedTime     runtime = new ElapsedTime();
 
 
@@ -60,10 +54,10 @@ public class meet2Score extends LinearOpMode {
     public void runOpMode() {
 
         // Initialize the drive system variables.
-        leftDrive  = hardwareMap.get(DcMotor.class, "fl");
-        rightDrive = hardwareMap.get(DcMotor.class, "fr");
-        BleftDrive  = hardwareMap.get(DcMotor.class, "bl");
-        BrightDrive = hardwareMap.get(DcMotor.class, "br");
+        DcMotor leftDrive = hardwareMap.get(DcMotor.class, "fl");
+        DcMotor rightDrive = hardwareMap.get(DcMotor.class, "fr");
+        DcMotor BleftDrive  = hardwareMap.get(DcMotor.class, "bl");
+        DcMotor BrightDrive = hardwareMap.get(DcMotor.class, "br");
 
         shooterV1 s = new shooterV1(hardwareMap);
         passthrough p = new passthrough(hardwareMap);
