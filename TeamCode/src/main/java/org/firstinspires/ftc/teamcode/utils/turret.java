@@ -39,7 +39,7 @@ public class turret {
     private static final double TICKS_PER_MOTOR_REV = 537.6; // 312 RPM motor
     private static final double smallGearTeeth = 64;
     private static final double turretGearTeeth = 176;
-    public static final double gearRatio = turretGearTeeth / smallGearTeeth; // 8.0:1
+    public static final double gearRatio = turretGearTeeth / smallGearTeeth;
     public static final double TOTAL_TICKS_PER_TURRET_REV = TICKS_PER_MOTOR_REV * gearRatio;
 
     // PIDF coefficients for turret positioning, tune PELASEASEAS
@@ -81,11 +81,11 @@ public class turret {
     public void update(Follower follower) {
         if (follower == null) return;
 
-        // If tracking is disabled, hold current position using RUN_TO_POSITION with gentle holding power
+        // If tracking is disabled, hold centered position
         if (!isTracking) {
-            turretMotor.setTargetPosition(turretMotor.getCurrentPosition());
+            turretMotor.setTargetPosition(0); // lowk may need to double chek that zero ticks is centered, but we'll see
             turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            turretMotor.setPower(0.25); // Gentle holding power to prevent coasting/drifting
+            turretMotor.setPower(0.3); // Holding power to keep it centered
             return;
         }
 
