@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.utils.flower;
 import org.firstinspires.ftc.teamcode.utils.gate;
 import org.firstinspires.ftc.teamcode.utils.intake;
 import org.firstinspires.ftc.teamcode.utils.passthrough;
@@ -41,6 +42,7 @@ public class teleMeet3 extends LinearOpMode {
         passthrough p = new passthrough(hardwareMap);
         intake i = new intake(hardwareMap);
         gate g = new gate(hardwareMap);
+        flower f = new flower(hardwareMap);
 
         // Wait for the game to start (driver presses START)
         telemetry.addData("Status", "Initialized");
@@ -48,6 +50,7 @@ public class teleMeet3 extends LinearOpMode {
 
         waitForStart();
         runtime.reset();
+        f.up();
         s.run();
 
         // run until the end of the match (driver presses STOP)
@@ -103,6 +106,11 @@ public class teleMeet3 extends LinearOpMode {
             else
                 g.close();
 
+
+            if(gamepad2.yWasReleased())
+                f.up();
+            if(gamepad2.aWasReleased())
+                f.down();
 
 
 
