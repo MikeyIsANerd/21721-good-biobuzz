@@ -37,8 +37,8 @@ public class turret {
 
     // Gear specs (double check tooth count at lab)
     private static final double TICKS_PER_MOTOR_REV = 537.6; // 312 RPM motor
-    private static final double smallGearTeeth = 15.0;
-    private static final double turretGearTeeth = 120.0;
+    private static final double smallGearTeeth = 64;
+    private static final double turretGearTeeth = 176;
     public static final double gearRatio = turretGearTeeth / smallGearTeeth; // 8.0:1
     public static final double TOTAL_TICKS_PER_TURRET_REV = TICKS_PER_MOTOR_REV * gearRatio;
 
