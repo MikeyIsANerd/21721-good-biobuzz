@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class turret {
 
@@ -33,7 +34,7 @@ public class turret {
     private TargetSide currentSide = TargetSide.AUDIENCE_SIDE;
 
     // Safety tracking state (false by default)
-    private boolean isTracking = true;
+    private boolean isTracking = false;
 
     // Gear specs (double check tooth count at lab)
     private static final double TICKS_PER_MOTOR_REV = 537.6; // 312 RPM motor
@@ -43,7 +44,7 @@ public class turret {
     public static final double TOTAL_TICKS_PER_TURRET_REV = TICKS_PER_MOTOR_REV * gearRatio;
 
     // PIDF coefficients for turret positioning, tune PELASEASEAS
-    public PIDFCoefficients pidfCoefficients = new PIDFCoefficients(20, 0.0, 0.5, 0.0);
+    public PIDFCoefficients pidfCoefficients = new PIDFCoefficients(19, 0.0, 7, 0.0);
 
     public turret(HardwareMap hardwareMap, Alliance alliance) {
         this.currentAlliance = alliance;

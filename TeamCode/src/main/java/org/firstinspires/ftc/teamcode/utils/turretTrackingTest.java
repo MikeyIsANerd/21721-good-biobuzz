@@ -17,6 +17,7 @@ public class turretTrackingTest extends LinearOpMode {
     private DcMotor backLeftDrive = null;
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
+    Follower follower;
 
     @Override
     public void runOpMode() {
@@ -32,15 +33,16 @@ public class turretTrackingTest extends LinearOpMode {
         backRightDrive.setDirection(DcMotor.Direction.REVERSE);
 
         // Initialize Pedro Pathing Follower & Turret
-        Follower follower = Constants.create(hardwareMap);
+        follower = Constants.create(hardwareMap);
         turret myTurret = new turret(hardwareMap, turret.Alliance.RED);
+        Pose startPose = new Pose(8, 8, 90);
 
         // START ON RED GARDEN CORNER
 
 
         // ||||||||||||||||||||||||||||||||||||||||    UNCOMMENT LATER |||||||||||||||||||||||||||||||||||||||||||||||||||||
        // if (follower != null) {
-            follower.setPose(new Pose(8, 8, 90));
+        follower.setPose(startPose);
         //}
 
         telemetry.addData("Status", "Initialized. Press START.");
@@ -53,7 +55,7 @@ public class turretTrackingTest extends LinearOpMode {
 
             // |||||||||||||||||||||||||||||||||  UNCOMMENT LATER |||||||||||||||||||||||||||||||||||||||||||||||||||||
             //if (follower != null) {
-                follower.update();
+            follower.update();
             //}
 
 
@@ -92,7 +94,7 @@ public class turretTrackingTest extends LinearOpMode {
 
             // |||||||||||||||||||||||||||||UNCOMMENT LATER |||||||||||||||||||||||||||||||||||||||||||||||||||||
             //if (follower != null) {
-                myTurret.update(follower);
+            myTurret.update(follower);
             //}
 
             telemetry.addData("Status", "Run Time: " + runtime.toString());
