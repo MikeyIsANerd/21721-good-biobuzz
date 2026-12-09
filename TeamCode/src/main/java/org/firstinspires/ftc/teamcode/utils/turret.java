@@ -34,7 +34,7 @@ public class turret {
     private TargetSide currentSide = TargetSide.AUDIENCE_SIDE;
 
     // Safety tracking state (false by default)
-    private boolean isTracking = false;
+    private boolean isTracking = true;
 
     // Gear specs (double check tooth count at lab)
     private static final double TICKS_PER_MOTOR_REV = 537.6; // 312 RPM motor
@@ -55,7 +55,7 @@ public class turret {
         turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         turretMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         turretMotor.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, pidfCoefficients);
-        turretMotor.setDirection(DcMotor.Direction.REVERSE);
+        turretMotor.setDirection(DcMotor.Direction.FORWARD);
     }
 
     public void toggleTarget(boolean pressed) {
@@ -93,6 +93,8 @@ public class turret {
         Pose robotPos = follower.pose();
         double robotX = robotPos.x();
         double robotY = robotPos.y();
+
+
         double robotHeading = robotPos.heading(); // Radians
 
         Pose targetPose;
