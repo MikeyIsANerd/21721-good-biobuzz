@@ -5,6 +5,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -17,6 +18,7 @@ public class turretTrackingTest extends LinearOpMode {
     private DcMotor backLeftDrive = null;
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
+    Follower follower;
 
     @Override
     public void runOpMode() {
@@ -32,16 +34,14 @@ public class turretTrackingTest extends LinearOpMode {
         backRightDrive.setDirection(DcMotor.Direction.REVERSE);
 
         // Initialize Pedro Pathing Follower & Turret
-        Follower follower = Constants.create(hardwareMap);
+        follower = Constants.create(hardwareMap);
         turret myTurret = new turret(hardwareMap, turret.Alliance.RED);
+        Pose startPose = new Pose(8, 8, 90);
 
         // START ON RED GARDEN CORNER
-
-
-        // ||||||||||||||||||||||||||||||||||||||||    UNCOMMENT LATER |||||||||||||||||||||||||||||||||||||||||||||||||||||
-       // if (follower != null) {
-            follower.setPose(new Pose(8, 8, 90));
-        //}
+        if (follower != null) {
+            follower.setPose(startPose);
+        }
 
         telemetry.addData("Status", "Initialized. Press START.");
         telemetry.update();
@@ -51,11 +51,10 @@ public class turretTrackingTest extends LinearOpMode {
 
         while (opModeIsActive()) {
 
-            // |||||||||||||||||||||||||||||||||  UNCOMMENT LATER |||||||||||||||||||||||||||||||||||||||||||||||||||||
-            //if (follower != null) {
+            // MUST update follower so Pinpoint/Odometry coordinates update as you move!
+            if (follower != null) {
                 follower.update();
-            //}
-
+            }
 
             double axial   = -gamepad1.left_stick_y;
             double lateral =  gamepad1.left_stick_x;
@@ -82,25 +81,21 @@ public class turretTrackingTest extends LinearOpMode {
             backLeftDrive.setPower(backLeftPower * 0.8);
             backRightDrive.setPower(backRightPower * 0.8);
 
-
-
             // Turret Controls & Tracking
             myTurret.toggleTarget(gamepad1.aWasPressed());
             myTurret.toggleTracking(gamepad1.bWasPressed());
 
-            // Update turret tracking with PP pose\
-
-            // |||||||||||||||||||||||||||||UNCOMMENT LATER |||||||||||||||||||||||||||||||||||||||||||||||||||||
-            //if (follower != null) {
+            // Update turret tracking with PP pose
+            if (follower != null) {
                 myTurret.update(follower);
-            //}
+            }
 
             telemetry.addData("Status", "Run Time: " + runtime.toString());
-            //if (follower != null) {
+            if (follower != null) {
                 telemetry.addData("Robot X", follower.pose().x());
                 telemetry.addData("Robot Y", follower.pose().y());
                 telemetry.addData("Robot Heading (deg)", Math.toDegrees(follower.pose().heading()));
-            //}
+            }
             myTurret.telem(telemetry);
             telemetry.update();
         }
