@@ -36,9 +36,12 @@ public class turretTrackingTest extends LinearOpMode {
         turret myTurret = new turret(hardwareMap, turret.Alliance.RED);
 
         // START ON RED GARDEN CORNER
-        if (follower != null) {
+
+
+        // ||||||||||||||||||||||||||||||||||||||||    UNCOMMENT LATER |||||||||||||||||||||||||||||||||||||||||||||||||||||
+       // if (follower != null) {
             follower.setPose(new Pose(8, 8, 90));
-        }
+        //}
 
         telemetry.addData("Status", "Initialized. Press START.");
         telemetry.update();
@@ -47,9 +50,11 @@ public class turretTrackingTest extends LinearOpMode {
         runtime.reset();
 
         while (opModeIsActive()) {
-            if (follower != null) {
+
+            // |||||||||||||||||||||||||||||||||  UNCOMMENT LATER |||||||||||||||||||||||||||||||||||||||||||||||||||||
+            //if (follower != null) {
                 follower.update();
-            }
+            //}
 
 
             double axial   = -gamepad1.left_stick_y;
@@ -83,17 +88,19 @@ public class turretTrackingTest extends LinearOpMode {
             myTurret.toggleTarget(gamepad1.aWasPressed());
             myTurret.toggleTracking(gamepad1.bWasPressed());
 
-            // Update turret tracking with PP pose
-            if (follower != null) {
+            // Update turret tracking with PP pose\
+
+            // |||||||||||||||||||||||||||||UNCOMMENT LATER |||||||||||||||||||||||||||||||||||||||||||||||||||||
+            //if (follower != null) {
                 myTurret.update(follower);
-            }
+            //}
 
             telemetry.addData("Status", "Run Time: " + runtime.toString());
-            if (follower != null) {
+            //if (follower != null) {
                 telemetry.addData("Robot X", follower.pose().x());
                 telemetry.addData("Robot Y", follower.pose().y());
                 telemetry.addData("Robot Heading (deg)", Math.toDegrees(follower.pose().heading()));
-            }
+            //}
             myTurret.telem(telemetry);
             telemetry.update();
         }

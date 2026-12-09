@@ -33,7 +33,7 @@ public class turret {
     private TargetSide currentSide = TargetSide.AUDIENCE_SIDE;
 
     // Safety tracking state (false by default)
-    private boolean isTracking = false;
+    private boolean isTracking = true;
 
     // Gear specs (double check tooth count at lab)
     private static final double TICKS_PER_MOTOR_REV = 537.6; // 312 RPM motor
@@ -79,7 +79,7 @@ public class turret {
     }
 
     public void update(Follower follower) {
-        if (follower == null) return;
+        // if (follower == null) return; UNCOMMENT LATER |||||||||||||||||||||||||||||||||||||||||||||||||||||
 
         // If tracking is disabled, hold centered position
         if (!isTracking) {
@@ -125,6 +125,9 @@ public class turret {
     public double getAngleDegrees() {
         return (turretMotor.getCurrentPosition() / TOTAL_TICKS_PER_TURRET_REV) * 360.0;
     }
+    public double getTargetDegrees() {
+        return (turretMotor.getTargetPosition() / TOTAL_TICKS_PER_TURRET_REV) * 360.0;
+    }
 
     // like never gonna use ts btw, but why not
     public double getAngleRadians() {
@@ -136,6 +139,7 @@ public class turret {
         telemetry.addData("Turret Tracking", isTracking ? "ACTIVE" : "DISABLED");
         telemetry.addData("Turret Side", currentSide);
         telemetry.addData("Turret Angle", getAngleDegrees());
+        telemetry.addData("Turret Angle", getTargetDegrees());
         telemetry.addData("Turret Encoder Pos", turretMotor.getCurrentPosition());
         telemetry.addData("Turret Target Pos", turretMotor.getTargetPosition());
     }
