@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 public class shooterV1 {
     // Launcher constants
-    public int TARGET_RPM = 1100;
+    public int TARGET_RPM = 1150;
 
     public int RPM_TOLERANCE = 5;
     final int RPM_IN_RANGE_TIME = 250;
