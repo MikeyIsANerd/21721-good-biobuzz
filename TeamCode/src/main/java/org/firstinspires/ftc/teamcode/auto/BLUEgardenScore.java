@@ -17,6 +17,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.utils.flower;
 
 @Autonomous(name = "BLUE - garden score", group = "Autonomous")
 public class BLUEgardenScore extends LinearOpMode {
@@ -38,8 +39,10 @@ public class BLUEgardenScore extends LinearOpMode {
         return sequential(
                 follow(follower, forward()),
                 follow(follower, toflower()),
+                lower(),
                 follow(follower, intoflower()),
                 follow(follower, back1()),
+                raise(),
                 follow(follower, back2())
         );
     }
@@ -70,6 +73,31 @@ public class BLUEgardenScore extends LinearOpMode {
             telemetry.update();
         }
     }
+
+    protected Command lower() {
+        return instant(() -> {
+            flower.down();
+        });
+
+    }
+    protected Command shootPreloads() {
+        return null;
+    }
+
+    protected Command raise() {
+        return instant(() -> {
+            flower.up();
+        });
+    }
+
+    public static Command shoot() {
+        return instant(() -> {
+            flower.down();
+        });
+    }
+
+
+
 
     public Path forward() {
         return Paths.line(start, forward).linear(start, forward);

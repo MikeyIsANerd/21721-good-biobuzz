@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class flower {
-    Servo fServo;
+    static Servo fServo;
 
     public flower(HardwareMap hardwareMap) {
         fServo = hardwareMap.get(Servo.class, "fs");
@@ -12,11 +12,11 @@ public class flower {
 
     }
 
-    public void down(){
+    public static void down(){
         fServo.setPosition(0);
     }
 
-    public void up(){
+    public static void up(){
         fServo.setPosition(1);
     }
 }
