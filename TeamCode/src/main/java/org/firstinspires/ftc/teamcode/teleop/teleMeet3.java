@@ -96,10 +96,15 @@ public class teleMeet3 extends LinearOpMode {
             }
 
 
-            if(gamepad1.rightBumperWasReleased())
+            if(gamepad1.leftBumperWasReleased())
                 DRIVE_SPEED = .8;
             if(gamepad1.rightBumperWasReleased())
                 DRIVE_SPEED = .3;
+
+            if(gamepad2.dpadUpWasReleased())
+                s.upTarget();
+            if(gamepad2.dpadDownWasReleased())
+                s.downTarget();
 
             if(gamepad2.right_bumper)
                 g.open();
