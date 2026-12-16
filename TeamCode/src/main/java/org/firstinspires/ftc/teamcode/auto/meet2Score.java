@@ -79,10 +79,13 @@ public class meet2Score extends LinearOpMode {
         // Wait for the game to start (driver presses START)
         waitForStart();
 
-        s.run();
+
         runtime.reset();
-        while (opModeIsActive() && (runtime.seconds() < 8)) {
+        s.runA();
+        while (opModeIsActive() && (runtime.seconds() < 10)) {
             telemetry.addData("speeding up launcher", "Leg 1: %4.1f S Elapsed", runtime.seconds());
+            telemetry.addData("rpm", "Leg 1: %4.1f S Elapsed", s.getChipRPM());
+
             telemetry.update();
         }
 

@@ -11,13 +11,9 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 public class shooterV1 {
     // Launcher constants
-    public int TARGET_RPM = 1150;
+    public int TARGET_RPM = 1160;
+    public int auto_TARGET_RPM = 1135;
 
-    public int RPM_TOLERANCE = 5;
-    final int RPM_IN_RANGE_TIME = 250;
-    final int FEED_TIME = 2000;
-
-    public boolean launched = false;
 
     // Motors and servos
     public static DcMotorEx chipMotor;
@@ -32,6 +28,12 @@ public class shooterV1 {
     // timers
     private final ElapsedTime feedTimer = new ElapsedTime();
     private final ElapsedTime inToleranceTimer = new ElapsedTime();
+    public int RPM_TOLERANCE = 5;
+    final int RPM_IN_RANGE_TIME = 250;
+    final int FEED_TIME = 2000;
+
+    public boolean launched = false;
+
     private final ElapsedTime recoveryTimer = new ElapsedTime();
 
     // PIDF coefficients for the launcher motor, getter and setter for live tuning
@@ -102,6 +104,10 @@ public class shooterV1 {
     public void run(){
         chipMotor.setVelocity(RPMtoTPS(TARGET_RPM));
     }
+    public void runA(){
+        chipMotor.setVelocity(auto_TARGET_RPM);
+    }
+
 
     public void off(){
         chipMotor.setVelocity(0);
